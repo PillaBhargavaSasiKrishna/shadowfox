@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+    
+    #load-wrap{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background-color:rgba(0,0,0,0.7);
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        z-index:9999;
+    }
+    .loader{
+        border:8px solid #f3f3f3;
+        border-top:8px solid rgb(57, 248, 57);
+        border-radius:50%;
+        width:60px;
+        height:60px;
+        animation:spin 1s linear infinite;
+    }
+    @keyframes spin{
+        0% {transform:rotate(0deg);}
+        100% {transform:rotate(360deg);}
+    }
+    #main-content{
+        display:none;
+    }
+    .head{
+        width:100%;
+        height:60px;
+        background-color:black;
+        display:flex;
+        justify-content:space-between;
+        align-items:end;
+    }
+    .btn{
+        padding-right:30px;
+       display:flex;
+       gap:30px;
+       font-size:16px;
+       font-family:'Roboto',sans-serif;
+       font-weight:500;
+    }
+    .btn a:hover{
+        transform:scale(1.06);
+        color:yellow;
+    }
+    .about{
+        display:flex;
+        height:420px;
+    }
+    .aboutme{
+        width:350px;
+        height:200px;
+        margin:auto;
+    }
+    .aboutme :hover{
+    
+        transform:scale(1.06);
+    }
+    span{
+        color:rgb(73, 244, 73);
+        font-size:16px;
+    }
+     
+    .right{
+        background-color:black;
+        width:100%
+    }
+     
+    .left{
+        width:40%;
+        
+    }
+    .works{
+        width:100%;
+        display:flex;
+        justify-content:space-evenly;
+        align-items:center;
+        
+        background-color:black;
+    }
+    .ele{
+        width:200px;
+        height:280px;
+        overflow:hidden;
+    
+    }
+    .ele img{
+        width:200px;
+        height:200px;
+        overflow:hidden;
+        transform:transform 0.4s ease;
+    }
+    .ele img:hover{
+        transform:scale(1.04);
+    }
+    .ele button{
+        display:block;
+        background-color:black;
+        font-size:18px;
+        color:white;
+        font-family:'Roboto',sans-serif;
+        font-weight:500;
+        padding:6px 12px;
+        border-radius:6px;
+        border:none;
+        transition:all 0.3s ease;
+    }
+    .ele button:hover{
+        /*background-color:#e60000;*/
+        font-size:20px;
+        transform:scaleX(1.06);
+        box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    }
+    .ele button a{
+        text-decoration:none;
+    }
+.contact{
+    width:500px;
+    height:500px;
+    margin:auto;
+    border:2px solid black;
+    border-radius:8px;
+    background-color:transparent;
+} 
+form{
+    display:flex;
+    flex-direction:column;
+    width:400px;
+    height:300px;
+    margin:auto;
+    margin-top:40px;
+    border-radius:8px;    
+}
+input,textarea{
+    background-color:transparent;
+    border:1px black solid;
+    border-radius:8px;
+    color:green;
+    width:60%;
+    margin:auto;    
+}
+label{
+    margin-left:60px;
+}
+.icons{
+    width:200px;
+    height:40px;
+    margin:auto;
+    text-align:center;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    padding-top:10px;
+    gap:20px;   
+}
+.socialmedia img{
+    width:40px;
+    height:40px;
+}
+</style>
+<body style="background-color:black;">  
+    <div id="load-wrap">
+        <div class="loader">
+            <p>....</p>
+        </div>
+    </div>
+    <div id="main-content">
+    <div class="head">
+        <div style="color:#f0efef;"><h1 style="margin:0;font-size:60px;;color:orangered;">PBSK</h1></div>
+        <div class="btn" style="color:#CCCCCC;padding-top:10px;">
+            <a>Home</a>
+            <a>About</a>
+            <a>Works</a>
+            <a>Contact</a>
+        </div>
+         
+    </div>
+    <div class="about">
+            <div class="left">
+                <img src="me.png" style="width:400px;height:400px;object-fit:cover;border-radius:8px;">
+            </div>
+            <div class="right">
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <h1 style="text-align:center;color:#FFFFFF;font-size:150px;">Sasi</h1>
+                    <br>
+                    <h2 style="padding-left:400px;color:yellow;font-size:40px;">Hello...</h2>
+                    <br>
+                    <div class="aboutme">
+                    <h4 style="text-align:center;color:white;"><span>I am a Computer Science andEngineering StudentWith Skills inWeb Development I can build responsive and user-freindly Websites using HTML,CSS,and JavaScript</span>
+                                                          </h4>
+                    </div>
+            </div>
+            
+    </div>
+    <h1 style="color:yellow;text-align:center;background-color:black;padding:30px;">Works</h1>
+     <div class="works">
+        <div class="ele">
+            <img src="hrx.png" alt="" >
+            <h3 style="color:white;">Hrithik roshan</h3>
+             
+            <button ><a href=" https://yoursarjun.github.io/hrx/">view➜</a></button>
+        </div>
+        <div class="ele">
+            <img src="restaurent.png" alt="" >
+            <h3 style="color:white;">Eat&joy</h3>
+             
+            <button ><a href="https://yoursarjun.github.io/Restaurent/">view➜</a></button>
+        </div>
+        <div class="ele">
+            <img src="calc.png" alt="" >
+            <h3 style="color:white;">Simple caluculator</h3>
+             
+            <button ><a href="https://yoursarjun.github.io/simplecaluculator/">view➜</a></button>
+         </div>
+    </div>
+    <br>
+    <div class="contact">
+        <br>
+        <h1 style="text-align:center;color:yellow;font-size:50px;">Contact Us</h1>
+    <form action="https://formsubmit.co/pillabunny111@gmail.com" method="post">
+        <label style="color:yellow;">Name:</label>
+        <input type="text" name="name" placeholder="Your name" required>
+        <br>
+        <label style="color:yellow">Gmail</label>
+        <input type="email" name="email" placeholder="Your Gmail" required>
+        <br>
+        <label style="color:yellow">Message</label>
+        <textarea placeholder="Type Message Here"></textarea>
+        <br>
+        <button type="submit" style="border:2px black solid;border-radius:8px;font-weight:bold;background-color:yellow;width:80px;height:40px;margin:auto;">Submit</button>
+    </form>
+    </div> 
+    <h1 style="text-align:center;color:yellow;font-size:60px;margin-bottom:6px;">Social Media</h1>
+    <div class="icons">
+        <a href="https://www.instagram.com/" class="socialmedia"><img src="instagram.png"></a>
+        <a href="https://www.facebook.com/" class="socialmedia"><img src="facebook.png"></a>
+        <a  href="https://www.youtube.com/" class="socialmedia"><img src="youtube.png"></a>
+    </div>
+    </div>
+</body>
+<script>
+     window.addEventListener("load", function(){
+    setTimeout(() => {
+        const loader = document.getElementById('load-wrap');
+        loader.style.display = 'none';
+        document.getElementById('main-content').style.display = "block";
+    }, 2000); 
+});
+</script>
+</html>

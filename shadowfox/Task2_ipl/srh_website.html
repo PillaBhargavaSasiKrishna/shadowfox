@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrisers Hyderabad — Official Fan Hub</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: #f0f0f0; min-height: 100vh; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: #141414; border-bottom: 2px solid #F97316; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .logo-circle { width: 40px; height: 40px; border-radius: 50%; background: #F97316; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: white; letter-spacing: 0.5px; }
+  .nav-title { font-size: 16px; font-weight: 600; color: #fff; }
+  .nav-sub { font-size: 11px; color: #F97316; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-btn { background: none; border: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; color: #aaa; transition: all 0.2s; }
+  .nav-btn:hover { background: #222; color: #fff; }
+  .nav-btn.active { background: #F97316; color: #fff; font-weight: 600; }
+  .section { display: none; padding: 28px; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; }
+  .section-title { font-size: 20px; font-weight: 600; margin-bottom: 16px; color: #fff; }
+  .section-title span { color: #F97316; }
+  .hero { background: linear-gradient(135deg, #F97316 0%, #ea580c 60%, #c2410c 100%); border-radius: 12px; padding: 32px 28px; margin-bottom: 24px; position: relative; overflow: hidden; }
+  .hero::after { content: '☀'; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 100px; opacity: 0.12; }
+  .hero-badge { background: rgba(255,255,255,0.2); color: white; font-size: 11px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .hero-title { font-size: 32px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .h-stat-n { font-size: 28px; font-weight: 700; color: white; }
+  .h-stat-l { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 16px; transition: border-color 0.2s; }
+  .card:hover { border-color: #F97316; }
+  .card-label { font-size: 12px; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .card-value { font-size: 24px; font-weight: 700; color: #F97316; }
+  .card-sub { font-size: 12px; color: #666; margin-top: 3px; }
+  .match-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; transition: border-color 0.2s; }
+  .match-card:hover { border-color: #444; }
+  .match-teams { font-size: 15px; font-weight: 600; color: #fff; }
+  .match-info { font-size: 12px; color: #888; margin-top: 4px; }
+  .match-status { font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; white-space: nowrap; }
+  .status-won { background: #14532d; color: #4ade80; }
+  .status-lost { background: #450a0a; color: #f87171; }
+  .status-upcoming { background: #431407; color: #fb923c; }
+  .status-live { background: #F97316; color: white; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+  .players-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 14px; }
+  .player-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 18px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .player-card:hover { border-color: #F97316; transform: translateY(-2px); }
+  .player-avatar { width: 52px; height: 52px; border-radius: 50%; background: #431407; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: #F97316; margin: 0 auto 12px; border: 2px solid #F97316; }
+  .player-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .player-role { font-size: 12px; color: #888; }
+  .player-stat { font-size: 22px; font-weight: 700; color: #F97316; margin-top: 10px; }
+  .player-stat-l { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stats-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+  .stats-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #222; }
+  .stats-row:last-child { border-bottom: none; }
+  .stats-name { font-size: 14px; color: #ddd; }
+  .stats-val { font-size: 15px; font-weight: 700; color: #F97316; min-width: 36px; text-align: right; }
+  .bar-wrap { flex: 1; height: 6px; background: #2a2a2a; border-radius: 3px; margin: 0 14px; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #F97316, #ea580c); border-radius: 3px; }
+  .news-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; cursor: pointer; transition: border-color 0.2s; }
+  .news-card:hover { border-color: #F97316; }
+  .news-tag { font-size: 11px; color: #F97316; background: #431407; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px; font-weight: 600; }
+  .news-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 6px; line-height: 1.4; }
+  .news-date { font-size: 12px; color: #666; }
+  .poll-opt { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; font-size: 14px; color: #ddd; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+  .poll-opt:hover { border-color: #F97316; color: #fff; }
+  .poll-opt.selected { border-color: #F97316; background: #431407; color: #fb923c; font-weight: 600; }
+  .poll-pct { font-size: 13px; color: #888; }
+  .trivia-opt { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; font-size: 14px; color: #ddd; transition: all 0.2s; }
+  .trivia-opt:hover { border-color: #F97316; color: #fff; background: #222; }
+  .trivia-opt.correct { border-color: #4ade80; background: #14532d; color: #4ade80; font-weight: 600; }
+  .trivia-opt.wrong { border-color: #f87171; background: #450a0a; color: #f87171; }
+  .trivia-q { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 14px; line-height: 1.5; }
+  .divider { height: 1px; background: #222; margin: 24px 0; }
+  .form-badge { display: flex; gap: 8px; flex-wrap: wrap; }
+  .form-w { background: #14532d; color: #4ade80; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  .form-l { background: #450a0a; color: #f87171; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+  .vote-msg { font-size: 12px; color: #888; margin-top: 10px; }
+  .next-match-card { background: #1a1a1a; border: 1px solid #F97316; border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+
+  footer { text-align: center; padding: 24px; color: #444; font-size: 12px; border-top: 1px solid #1e1e1e; margin-top: 20px; }
+  footer span { color: #F97316; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-circle">SRH</div>
+    <div>
+      <div class="nav-title">Sunrisers Hyderabad</div>
+      <div class="nav-sub">Orange Army Fan Hub</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showTab('home',this)">Home</button>
+    <button class="nav-btn" onclick="showTab('matches',this)">Matches</button>
+    <button class="nav-btn" onclick="showTab('players',this)">Players</button>
+    <button class="nav-btn" onclick="showTab('stats',this)">Stats</button>
+    <button class="nav-btn" onclick="showTab('news',this)">News</button>
+    <button class="nav-btn" onclick="showTab('fans',this)">Fan Zone</button>
+  </div>
+</nav>
+<div id="home" class="section active">
+  <div class="hero">
+    <span class="hero-badge">IPL 2025 Season</span>
+    <div class="hero-title">Sunrisers Hyderabad</div>
+    <div class="hero-sub">Rising with the Sun — Orange Army Forever</div>
+    <div class="hero-stats">
+      <div><div class="h-stat-n">6</div><div class="h-stat-l">Wins</div></div>
+      <div><div class="h-stat-n">4</div><div class="h-stat-l">Losses</div></div>
+      <div><div class="h-stat-n">3rd</div><div class="h-stat-l">Position</div></div>
+      <div><div class="h-stat-n">+0.42</div><div class="h-stat-l">NRR</div></div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card"><div class="card-label">Highest Score</div><div class="card-value">277</div><div class="card-sub">vs MI, 2024</div></div>
+    <div class="card"><div class="card-label">Home Ground</div><div class="card-value" style="font-size:16px;margin-top:4px;">RGI Stadium</div><div class="card-sub">Hyderabad</div></div>
+    <div class="card"><div class="card-label">IPL Titles</div><div class="card-value">1</div><div class="card-sub">2016 Champions</div></div>
+    <div class="card"><div class="card-label">Founded</div><div class="card-value">2013</div><div class="card-sub">Joined IPL</div></div>
+  </div>
+
+  <div class="section-title">Next <span>Match</span></div>
+  <div class="next-match-card">
+    <div>
+      <div class="match-teams">SRH vs RCB</div>
+      <div class="match-info">Apr 28, 2025 · 7:30 PM IST · Rajiv Gandhi Stadium, Hyderabad</div>
+    </div>
+    <span class="match-status status-upcoming">Upcoming</span>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-title">Recent <span>Form</span></div>
+  <div class="form-badge">
+    <span class="form-w">W</span>
+    <span class="form-w">W</span>
+    <span class="form-l">L</span>
+    <span class="form-w">W</span>
+    <span class="form-l">L</span>
+  </div>
+</div>
+<div id="matches" class="section">
+  <div class="section-title">IPL 2025 <span>Schedule</span></div>
+  <div class="match-card"><div><div class="match-teams">SRH vs MI</div><div class="match-info">Apr 12, 2025 · Hyderabad · SRH won by 6 wickets</div></div><span class="match-status status-won">Won</span></div>
+  <div class="match-card"><div><div class="match-teams">CSK vs SRH</div><div class="match-info">Apr 16, 2025 · Chennai · CSK won by 23 runs</div></div><span class="match-status status-lost">Lost</span></div>
+  <div class="match-card"><div><div class="match-teams">SRH vs KKR</div><div class="match-info">Apr 19, 2025 · Hyderabad · SRH won by 8 wickets</div></div><span class="match-status status-won">Won</span></div>
+  <div class="match-card"><div><div class="match-teams">PBKS vs SRH</div><div class="match-info">Apr 22, 2025 · Mohali · PBKS won by 11 runs</div></div><span class="match-status status-lost">Lost</span></div>
+  <div class="match-card"><div><div class="match-teams">SRH vs DC</div><div class="match-info">Apr 25, 2025 · Hyderabad · In Progress</div></div><span class="match-status status-live">● Live</span></div>
+  <div class="match-card"><div><div class="match-teams">SRH vs RCB</div><div class="match-info">Apr 28, 2025 · 7:30 PM · Hyderabad</div></div><span class="match-status status-upcoming">Upcoming</span></div>
+  <div class="match-card"><div><div class="match-teams">GT vs SRH</div><div class="match-info">May 3, 2025 · 7:30 PM · Ahmedabad</div></div><span class="match-status status-upcoming">Upcoming</span></div>
+  <div class="match-card"><div><div class="match-teams">SRH vs LSG</div><div class="match-info">May 7, 2025 · 7:30 PM · Hyderabad</div></div><span class="match-status status-upcoming">Upcoming</span></div>
+  <div class="match-card"><div><div class="match-teams">RR vs SRH</div><div class="match-info">May 11, 2025 · 7:30 PM · Jaipur</div></div><span class="match-status status-upcoming">Upcoming</span></div>
+  <div class="match-card"><div><div class="match-teams">SRH vs GT</div><div class="match-info">May 16, 2025 · 7:30 PM · Hyderabad</div></div><span class="match-status status-upcoming">Upcoming</span></div>
+</div>
+<div id="players" class="section">
+  <div class="section-title">Squad <span>2025</span></div>
+  <div class="players-grid">
+    <div class="player-card"><div class="player-avatar">PC</div><div class="player-name">Pat Cummins</div><div class="player-role">Captain · Bowler</div><div class="player-stat">22</div><div class="player-stat-l">Wickets</div></div>
+    <div class="player-card"><div class="player-avatar">HK</div><div class="player-name">Heinrich Klaasen</div><div class="player-role">Wicketkeeper · Batsman</div><div class="player-stat">587</div><div class="player-stat-l">Runs</div></div>
+    <div class="player-card"><div class="player-avatar">TH</div><div class="player-name">Travis Head</div><div class="player-role">Opener · Batsman</div><div class="player-stat">531</div><div class="player-stat-l">Runs</div></div>
+    <div class="player-card"><div class="player-avatar">AS</div><div class="player-name">Abhishek Sharma</div><div class="player-role">Opener · All-rounder</div><div class="player-stat">412</div><div class="player-stat-l">Runs</div></div>
+    <div class="player-card"><div class="player-avatar">NR</div><div class="player-name">Nitish Reddy</div><div class="player-role">All-rounder</div><div class="player-stat">364</div><div class="player-stat-l">Runs</div></div>
+    <div class="player-card"><div class="player-avatar">BK</div><div class="player-name">Bhuvneshwar Kumar</div><div class="player-role">Pace Bowler</div><div class="player-stat">18</div><div class="player-stat-l">Wickets</div></div>
+    <div class="player-card"><div class="player-avatar">TN</div><div class="player-name">T Natarajan</div><div class="player-role">Pace Bowler</div><div class="player-stat">15</div><div class="player-stat-l">Wickets</div></div>
+    <div class="player-card"><div class="player-avatar">HP</div><div class="player-name">Harshal Patel</div><div class="player-role">Pace Bowler</div><div class="player-stat">12</div><div class="player-stat-l">Wickets</div></div>
+  </div>
+</div>
+<div id="stats" class="section">
+  <div class="section-title">Top Run Scorers <span>2025</span></div>
+  <div class="stats-card">
+    <div class="stats-row"><div class="stats-name">Heinrich Klaasen</div><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div><div class="stats-val">587</div></div>
+    <div class="stats-row"><div class="stats-name">Travis Head</div><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div><div class="stats-val">531</div></div>
+    <div class="stats-row"><div class="stats-name">Abhishek Sharma</div><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div><div class="stats-val">412</div></div>
+    <div class="stats-row"><div class="stats-name">Nitish Reddy</div><div class="bar-wrap"><div class="bar-fill" style="width:62%"></div></div><div class="stats-val">364</div></div>
+    <div class="stats-row"><div class="stats-name">Pat Cummins</div><div class="bar-wrap"><div class="bar-fill" style="width:28%"></div></div><div class="stats-val">164</div></div>
+  </div>
+
+  <div class="section-title">Top Wicket Takers <span>2025</span></div>
+  <div class="stats-card">
+    <div class="stats-row"><div class="stats-name">Pat Cummins</div><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div><div class="stats-val">22</div></div>
+    <div class="stats-row"><div class="stats-name">Bhuvneshwar Kumar</div><div class="bar-wrap"><div class="bar-fill" style="width:82%"></div></div><div class="stats-val">18</div></div>
+    <div class="stats-row"><div class="stats-name">T Natarajan</div><div class="bar-wrap"><div class="bar-fill" style="width:68%"></div></div><div class="stats-val">15</div></div>
+    <div class="stats-row"><div class="stats-name">Harshal Patel</div><div class="bar-wrap"><div class="bar-fill" style="width:55%"></div></div><div class="stats-val">12</div></div>
+    <div class="stats-row"><div class="stats-name">Abhishek Sharma</div><div class="bar-wrap"><div class="bar-fill" style="width:36%"></div></div><div class="stats-val">8</div></div>
+  </div>
+
+  <div class="section-title">Season <span>Overview</span></div>
+  <div class="cards-grid">
+    <div class="card"><div class="card-label">Matches Played</div><div class="card-value">10</div></div>
+    <div class="card"><div class="card-label">Total Runs</div><div class="card-value">1,842</div></div>
+    <div class="card"><div class="card-label">Wickets Taken</div><div class="card-value">75</div></div>
+    <div class="card"><div class="card-label">Avg Score</div><div class="card-value">184</div></div>
+  </div>
+</div>
+<div id="news" class="section">
+  <div class="section-title">Latest <span>News</span></div>
+  <div class="news-card"><span class="news-tag">Match Preview</span><div class="news-title">SRH vs RCB: Head and Klaasen eye big show at Hyderabad on April 28</div><div class="news-date">Apr 25, 2025</div></div>
+  <div class="news-card"><span class="news-tag">Team Update</span><div class="news-title">Pat Cummins cleared to play after minor shoulder strain scare ahead of RCB clash</div><div class="news-date">Apr 24, 2025</div></div>
+  <div class="news-card"><span class="news-tag">Performance</span><div class="news-title">Nitish Reddy's all-round show powers SRH to dominant victory against KKR in Hyderabad</div><div class="news-date">Apr 19, 2025</div></div>
+  <div class="news-card"><span class="news-tag">Record</span><div class="news-title">Klaasen surpasses 500 runs for the season — fastest SRH batter to reach the milestone</div><div class="news-date">Apr 17, 2025</div></div>
+  <div class="news-card"><span class="news-tag">Training</span><div class="news-title">SRH nets session: Abhishek Sharma working on power-hitting against spin bowling</div><div class="news-date">Apr 15, 2025</div></div>
+  <div class="news-card"><span class="news-tag">Strategy</span><div class="news-title">Cummins opens up on SRH's bowling combination plans for the back half of IPL 2025</div><div class="news-date">Apr 13, 2025</div></div>
+</div>
+<div id="fans" class="section">
+  <div class="section-title">Fan <span>Poll</span></div>
+  <div class="card" style="margin-bottom:28px;">
+    <p style="font-size:15px;font-weight:600;color:#fff;margin-bottom:14px;">Who is your SRH Player of the Season so far?</p>
+    <div class="poll-opt" onclick="vote(this)" data-pct="42%">Travis Head <span class="poll-pct">42%</span></div>
+    <div class="poll-opt" onclick="vote(this)" data-pct="35%">Heinrich Klaasen <span class="poll-pct">35%</span></div>
+    <div class="poll-opt" onclick="vote(this)" data-pct="14%">Pat Cummins <span class="poll-pct">14%</span></div>
+    <div class="poll-opt" onclick="vote(this)" data-pct="9%">Nitish Reddy <span class="poll-pct">9%</span></div>
+    <p class="vote-msg" id="vote-msg">Click to cast your vote</p>
+  </div>
+
+  <div class="section-title">SRH <span>Trivia</span></div>
+  <div class="card">
+    <div class="trivia-q" id="tq">In which year did Sunrisers Hyderabad win their first and only IPL title?</div>
+    <div id="trivia-opts">
+      <div class="trivia-opt" onclick="checkAns(this,false)">2014</div>
+      <div class="trivia-opt" onclick="checkAns(this,true)">2016</div>
+      <div class="trivia-opt" onclick="checkAns(this,false)">2018</div>
+      <div class="trivia-opt" onclick="checkAns(this,false)">2019</div>
+    </div>
+    <p id="trivia-msg" style="font-size:13px;margin-top:12px;"></p>
+  </div>
+</div>
+
+<footer>Made with ❤️ for the <span>Orange Army</span> | Sunrisers Hyderabad Fan Hub © 2025</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+let voted = false;
+function vote(el) {
+  if (voted) return;
+  voted = true;
+  document.querySelectorAll('.poll-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const name = el.childNodes[0].nodeValue.trim();
+  document.getElementById('vote-msg').textContent = 'Thanks for voting! ' + name + ' is leading the poll.';
+  document.getElementById('vote-msg').style.color = '#fb923c';
+}
+
+let answered = false;
+function checkAns(el, correct) {
+  if (answered) return;
+  answered = true;
+  if (correct) {
+    el.classList.add('correct');
+    document.getElementById('trivia-msg').textContent = '✓ Correct! SRH won the IPL title in 2016 under David Warner.';
+    document.getElementById('trivia-msg').style.color = '#4ade80';
+  } else {
+    el.classList.add('wrong');
+    document.getElementById('trivia-msg').textContent = '✗ Incorrect. The answer is 2016 — SRH won under David Warner.';
+    document.getElementById('trivia-msg').style.color = '#f87171';
+    document.querySelectorAll('.trivia-opt').forEach(o => {
+      if (o.textContent === '2016') o.classList.add('correct');
+    });
+  }
+}
+</script>
+</body>
+</html>
